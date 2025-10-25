@@ -93,22 +93,27 @@ const MetricCard = ({ icon: Icon, title, value, unit, color }) => (
     </div>
 );
 
-const RegistrationCard = ({ title, url, description, color }) => (
-    <div className={`p-6 bg-gray-800 rounded-xl shadow-lg border-t-4 border-${color} flex flex-col items-start transition-transform duration-300 hover:scale-[1.02]`}>
-        <h3 className="text-xl font-semibold text-white mb-2">{title} Registration</h3>
-        <p className="text-gray-400 text-sm mb-4">{description}</p>
-        <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`mt-auto px-4 py-2 text-sm font-medium bg-${color} text-gray-900 rounded-lg hover:bg-${color}/80 flex items-center transition-colors shadow-md`}
-            onClick={() => console.log(`Redirecting to ${title} registration form.`)}
-        >
-            Register Now
-            <ExternalLink className="w-4 h-4 ml-2" />
-        </a>
-    </div>
-);
+const RegistrationCard = ({ title, url, description, color }) => {
+    const borderClass = color === 'green-500' ? 'border-green-500' : 'border-blue-500';
+    const buttonBgClass = color === 'green-500' ? 'bg-green-500 hover:bg-green-600' : 'bg-blue-500 hover:bg-blue-600';
+    
+    return (
+        <div className={`p-6 bg-gray-800 rounded-xl shadow-lg border-t-4 ${borderClass} flex flex-col items-start transition-transform duration-300 hover:scale-[1.02]`}>
+            <h3 className="text-xl font-semibold text-white mb-2">{title} Registration</h3>
+            <p className="text-gray-400 text-sm mb-4">{description}</p>
+            <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`mt-auto px-4 py-2 text-sm font-medium ${buttonBgClass} text-white rounded-lg flex items-center transition-colors shadow-md`}
+                onClick={() => console.log(`Redirecting to ${title} registration form.`)}
+            >
+                Register Now
+                <ExternalLink className="w-4 h-4 ml-2" />
+            </a>
+        </div>
+    );
+};
 
 const CapacityDisplay = ({ sellers }) => (
     <div className="col-span-12 lg:col-span-4 p-6 bg-gray-800 rounded-xl shadow-lg border border-gray-700">
